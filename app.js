@@ -8,9 +8,16 @@
     if (d) {
       const bytes = Uint8Array.from(atob(d.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
       const o = JSON.parse(new TextDecoder().decode(bytes));
-      ["n", "p", "a", "w", "lang"].forEach((k) => { if (o[k]) Q.set(k, String(o[k])); });
+      ["n", "p", "a", "w", "lang", "k"].forEach((k) => { if (o[k]) Q.set(k, String(o[k])); });
     }
   } catch (e) { /* битая ссылка — показываем обычное демо */ }
+  // Тема демо (танцы, шахматы) из presets.js
+  const PRESET = window.PRESETS && Object.prototype.hasOwnProperty.call(window.PRESETS, Q.get("k")) ? window.PRESETS[Q.get("k")] : null;
+  if (PRESET) {
+    ["tagline", "heroTitle", "heroText", "facts", "services", "doctors", "reviews"].forEach((k) => { if (PRESET[k]) BASE[k] = PRESET[k]; });
+    if (PRESET.kg) BASE.kg = { ...BASE.kg, ...PRESET.kg };
+    if (PRESET.ui) BASE.ui = { ru: { ...(BASE.ui || {}).ru, ...PRESET.ui.ru }, kg: { ...(BASE.ui || {}).kg, ...PRESET.ui.kg } };
+  }
   const PERSONAL = Q.get("n");
   if (PERSONAL) {
     BASE.name = PERSONAL.slice(0, 60);
@@ -152,5 +159,12 @@
     window.open("https://wa.me/" + BASE.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
 
+  const mark = $(".logo-mark");
+  if (mark) mark.dataset.l = (BASE.name.match(/[A-Za-zА-Яа-яЁёӨөҮүҢң0-9]/) || ["A"])[0].toUpperCase();
+  if (PRESET && PRESET.art) {
+    const t1 = $(".t1"), t2 = $(".t2");
+    if (t1) t1.textContent = PRESET.art[0];
+    if (t2) t2.textContent = PRESET.art[1];
+  }
   render();
 })();

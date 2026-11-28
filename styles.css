@@ -27,7 +27,7 @@ a { color: inherit; }
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 22px; padding: 14px clamp(16px, 4vw, 56px); background: rgba(255,253,245,.92); backdrop-filter: blur(10px); border-bottom: 2px solid var(--line); }
 .logo { display: flex; align-items: center; gap: 10px; font: 800 20px Rubik, sans-serif; text-decoration: none; }
 .logo-mark { width: 32px; height: 32px; border-radius: 10px; background: var(--sun); box-shadow: 0 4px 0 var(--sun-dark); position: relative; }
-.logo-mark::after { content: "A"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 18px Rubik; color: var(--ink); }
+.logo-mark::after { content: attr(data-l); position: absolute; inset: 0; display: grid; place-items: center; font: 800 18px Rubik; color: var(--ink); }
 .nav { display: flex; gap: 22px; margin-left: auto; }
 .nav a { text-decoration: none; color: var(--ink-2); font-weight: 700; }
 .nav a:hover { color: var(--blue); }
