@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Языковые курсы — демо</title>
+  <meta name="description" content="Демо-сайт языковых курсов на кыргызском и русском: курсы, цены, учителя и запись на пробный урок в WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span><span data-name></span></a>
+    <nav class="nav">
+      <a href="#services" data-t="navServices"></a>
+      <a href="#doctors" data-t="navDoctors"></a>
+      <a href="#contacts" data-t="navContacts"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык / Тил">
+      <button type="button" data-lang="kg">КЫР</button>
+      <button type="button" data-lang="ru">РУС</button>
+    </div>
+    <a class="btn btn-small" href="#book" data-t="book"></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-c="heroTitle"></h1>
+        <p data-c="heroText"></p>
+        <a class="btn" href="#book" data-t="bookHero"></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 380">
+          <rect x="20" y="40" width="250" height="130" rx="34" class="b1"/>
+          <path d="M70 168l-6 48 52-48z" class="b1"/>
+          <text x="145" y="122" text-anchor="middle" class="t1">Hello!</text>
+          <rect x="150" y="200" width="250" height="130" rx="34" class="b2"/>
+          <path d="M350 328l6 46-52-46z" class="b2"/>
+          <text x="275" y="282" text-anchor="middle" class="t2">Салам!</text>
+          <circle cx="380" cy="70" r="22" class="dot"/>
+          <circle cx="40" cy="300" r="14" class="dot2"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="facts" data-facts></section>
+
+    <section id="services" class="block">
+      <h2 data-t="services"></h2>
+      <div class="services" data-services></div>
+    </section>
+
+    <section id="doctors" class="block">
+      <h2 data-t="doctors"></h2>
+      <div class="doctors" data-doctors></div>
+    </section>
+
+    <section id="book" class="block book">
+      <h2 data-t="bookTitle"></h2>
+      <p class="sub" data-t="bookSub"></p>
+      <form class="book-form" data-book>
+        <label><span data-t="fService"></span>
+          <select name="service" data-book-service></select>
+        </label>
+        <div class="field">
+          <span data-t="fDay"></span>
+          <div class="days" data-days></div>
+        </div>
+        <div class="field">
+          <span data-t="fTime"></span>
+          <div class="times" data-times></div>
+        </div>
+        <label><span data-t="fName"></span>
+          <input name="name" autocomplete="name" data-t-ph="fNamePh" required>
+        </label>
+        <button class="btn" type="submit" data-t="send"></button>
+        <p class="book-note" data-book-note></p>
+      </form>
+    </section>
+
+    <section class="block">
+      <h2 data-t="reviews"></h2>
+      <div class="reviews" data-reviews></div>
+    </section>
+
+    <section id="contacts" class="block contacts">
+      <div>
+        <h2 data-t="find"></h2>
+        <p class="big" data-c="address"></p>
+        <p data-c="hours"></p>
+        <p><a data-phone></a></p>
+        <a class="btn" href="#book" data-t="book"></a>
+      </div>
+      <iframe class="map" data-map title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-name></span> · <span data-t="demo"></span> ·
+    <a href="https://knifell.github.io/ilyaz-web-portfolio/" data-t="madeBy"></a>
+  </footer>
+
+  <a class="wa-float" href="#book" data-t="book"></a>
+  <script src="app.js"></script>
+</body>
+</html>
